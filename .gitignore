@@ -1,0 +1,40 @@
+# ---- Secrets / local env ----
+.env
+.env.*
+!.env.example
+
+# ---- Python ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Node / frontend ----
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+*.local
+
+# ---- Data pipeline artifacts (generated, not source) ----
+Data_processing/outputs/
+Data_processing/cache/
+*.xlsx
+
+# ---- IDE / editor ----
+.idea/
+.vscode/
+*.iml
+
+# ---- Claude Code tooling (local dev config, not project code) ----
+.claude/
+
+# ---- OS noise ----
+.DS_Store
+Thumbs.db
+*.log
