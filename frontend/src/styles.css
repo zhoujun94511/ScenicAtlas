@@ -192,6 +192,30 @@ code { color: #a8e8ff; }
 .scenic-result.active { border-left-color: var(--coral); }
 .scenic-result.selected { transform: translateX(4px); }
 
+/* ---- 公共选中高亮 + 流光（所有可选卡片共用）----
+   给任意列表中"当前选中"的卡片加 `.is-selected`：统一选中视觉（珊瑚色），并让
+   一道珊瑚光带沿边框流动，比静态高亮更醒目。改这一处即可统管所有选中样式。 */
+@property --flow-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.is-selected { position: relative; border-color: rgba(255, 142, 114, 0.5) !important; }
+.is-selected::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;                 /* 边框环厚度 */
+  background: conic-gradient(from var(--flow-angle), transparent 0deg, rgba(255, 142, 114, 0.95) 55deg, #ffe2d8 90deg, rgba(255, 142, 114, 0.95) 125deg, transparent 210deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;       /* 只保留边框环 */
+  pointer-events: none;
+  animation: flow-rotate 2.6s linear infinite;
+}
+@keyframes flow-rotate { to { --flow-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .is-selected::after { animation: none; background: rgba(255, 142, 114, 0.6); }
+}
+
 /* Detail panel cross-fade when switching scenic/city. */
 .detail-fade-enter-active, .detail-fade-leave-active { transition: opacity 0.24s ease, transform 0.24s ease; }
 .detail-fade-enter-from { opacity: 0; transform: translateY(6px); }

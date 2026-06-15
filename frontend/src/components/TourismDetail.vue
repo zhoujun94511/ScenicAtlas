@@ -52,7 +52,7 @@
             v-for="item in detailCityTop"
             :key="item.id"
             class="mini-item"
-            :class="{ active: selectedId === item.id }"
+            :class="{ active: selectedId === item.id, 'is-selected': selectedId === item.id }"
             @click="$emit('select-record', item)"
           >
             <img

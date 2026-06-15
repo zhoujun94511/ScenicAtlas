@@ -594,6 +594,11 @@ onBeforeUnmount(() => {
 }
 .leaflet-region-tip b { color: var(--teal); }
 .leaflet-region-tip::before { display: none; }
+/* In 地图模式(卫星) the choropleth region overlay must NOT swallow hovers meant
+   for scenic/city points — otherwise the region bubble (城市·景区数) shadows each
+   scenic's own name tooltip. Disable its hit-testing here; the data bubble stays
+   active in 普通模式 where the choropleth is the feature. */
+.leaflet-shell.mode-rich .province-outline { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .province-outline, .city-active { filter: none; }
 }
